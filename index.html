@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vincent / twitter clone</title>
+</head>
+<link rel="stylesheet" href="css/style.css">
+
+<body>
+    <div class="app-shell">
+        <!-- Navigation (Sidebar on desktop, Bottom bar on mobile) -->
+        <nav class="nav-bar" aria-label="Primary navigation">
+            <div class="brand-mark" aria-hidden="true">x</div>
+            <img src="/images/360_F_941885706_cqfFDtGO0OOHu4Zhe7C7e79ugaghi4AA.webp" alt="APP lOGO" class="brand-mark">
+            <button type="button" class="nav-btn active" data-view="feed">Home</button>
+            <button type="button" class="nav-btn" data-view="profile" data-user-id="1">Profile</button>
+            <button type="button" class="nav-btn" data-action="open-ai">Ask AI</button>
+        </nav>
+
+        <main class="main-column">
+            <header class="top-header">
+                <h1 id="pageTitle">Home</h1>
+            </header>
+
+            <!-- Loading & Error States -->
+            <div id="loadingState" class="loading-box" hidden>
+                <div class="spinner" aria-hidden="true"></div>
+                <span>Loading feed...</span>
+            </div>
+            <div id="errorBanner" class="error-banner" role="alert" hidden></div>
+
+            <!-- Feed View -->
+            <section id="feedView" class="view-section">
+                <form id="composeForm" class="compose-box">
+                    <div class="compose-row">
+                        <div id="composeAvatar" class="avatar" aria-hidden="true"></div>
+                        <div class="compose-body">
+                            <textarea id="tweetInput" rows="3" maxlength="280" placeholder="What is happening today?"
+                                aria-label="Write a post"></textarea>
+                            <div class="compose-footer">
+                                <span id="charCounter" class="char-counter">280</span>
+                                <button type="submit" class="btn-primary">Post</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+
+                <div id="feedList" class="feed-list"></div>
+            </section>
+
+            <!-- Profile View -->
+            <section id="profileView" class="view-section" hidden>
+                <button type="button" id="backToFeedBtn" class="btn-ghost">← Back to Home</button>
+                <div id="profileContainer"></div>
+            </section>
+        </main>
+
+        <!-- Right Rail (Desktop) -->
+        <aside class="right-rail" aria-label="Suggestions">
+            <div class="rail-card">
+                <h2>Who to follow</h2>
+                <div id="whoToFollowList"></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Floating AI Button -->
+    <button type="button" id="floatingAiBtn" class="floating-ai-btn" aria-label="Open Ask AI chat" aria-expanded="false"
+        aria-controls="aiDrawer">
+        <span class="ai-btn-pulse" aria-hidden="true"></span>
+        <span class="ai-btn-icon" aria-hidden="true"></span>
+        <span class="ai-btn-label">Ask AI</span>
+    </button>
+
+    <!-- AI Chat Panel -->
+    <aside id="aiDrawer" class="ai-drawer" aria-label="Ask AI assistant" hidden>
+        <div class="ai-header">
+            <div class="ai-header-title">
+                <span class="ai-header-icon" aria-hidden="true"></span>
+                <div>
+                    <h2>Ask AI</h2>
+                    <span class="ai-status-sub">x Assistant • Online</span>
+                </div>
+            </div>
+            <button type="button" id="closeAiBtn" class="btn-link" aria-label="Close AI chat">✕</button>
+        </div>
+        <div class="ai-quick-prompts" id="aiQuickPrompts" aria-label="Suggested prompts">
+            <button type="button" class="ai-prompt-chip" data-prompt="Summarize today's feed"> Summarize feed</button>
+            <button type="button" class="ai-prompt-chip" data-prompt="Draft a viral tech tweet"> Draft tweet</button>
+            <button type="button" class="ai-prompt-chip" data-prompt="Who is the most active poster?">Top
+                posters</button>
+        </div>
+        <div id="aiMessages" class="ai-messages" role="log" aria-live="polite"></div>
+        <form id="aiForm" class="ai-form">
+            <input type="text" id="aiInput" placeholder="Ask about any post or draft a tweet..." autocomplete="off"
+                required />
+            <button type="submit" class="btn-primary" id="aiSubmitBtn">Send</button>
+        </form>
+    </aside>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
