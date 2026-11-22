@@ -20,7 +20,7 @@ body {
     background: var(--bg);
     color: var(--text);
     padding-bottom: 68px;
-    /* space for mobile bottom nav */
+
 }
 
 .brand-mark {
@@ -38,7 +38,7 @@ body {
     min-height: 100vh;
 }
 
-/* Mobile bottom nav by default */
+
 .nav-bar {
     position: fixed;
     bottom: 0;
@@ -102,8 +102,6 @@ body {
     margin: 0;
     font-size: 1.2rem;
 }
-
-/* Loading & Error */
 .loading-box {
     display: flex;
     align-items: center;
@@ -136,7 +134,7 @@ body {
     font-size: 0.95rem;
 }
 
-/* Compose */
+
 .compose-box {
     padding: 0.9rem 1rem;
     border-bottom: 1px solid var(--border);
@@ -184,7 +182,7 @@ body {
     font-weight: 700;
 }
 
-/* Avatars */
+
 .avatar {
     width: 42px;
     height: 42px;
@@ -206,7 +204,7 @@ body {
     object-fit: cover;
 }
 
-/* Posts & Actions */
+
 .post-card {
     display: flex;
     gap: 0.75rem;
@@ -293,7 +291,7 @@ body {
     border-bottom: none;
 }
 
-/* Profile */
+
 .profile-banner {
     height: 120px;
     background: #dceefb;
@@ -328,7 +326,7 @@ body {
     color: var(--text);
 }
 
-/* Buttons */
+
 .btn-primary {
     background: var(--accent);
     color: #fff;
@@ -353,7 +351,7 @@ body {
     padding: 0.65rem 1rem;
 }
 
-/* Right Rail */
+
 .right-rail {
     display: none;
 }
@@ -440,7 +438,7 @@ body {
     transform: scale(1.02);
 }
 
-/* AI Post Action Button */
+
 .action-btn.ai-action {
     color: #8b5cf6;
     display: inline-flex;
@@ -453,7 +451,7 @@ body {
     text-decoration: underline;
 }
 
-/* Floating AI Button (Interactive & Mimicking) */
+
 .floating-ai-btn {
     position: fixed;
     right: 1rem;
@@ -543,7 +541,7 @@ body {
     }
 }
 
-/* AI Chat Drawer */
+
 .ai-drawer {
     position: fixed;
     right: 0.75rem;
@@ -643,7 +641,7 @@ body {
     color: var(--text);
 }
 
-/* Quick Prompt Chips */
+
 .ai-quick-prompts {
     display: flex;
     gap: 0.45rem;
@@ -679,7 +677,7 @@ body {
     transform: translateY(-1px);
 }
 
-/* AI Messages */
+
 .ai-messages {
     flex: 1;
     overflow-y: auto;
@@ -745,7 +743,7 @@ body {
     font-family: monospace;
 }
 
-/* Typing Indicator */
+
 .typing-bubble {
     align-self: flex-start;
     background: #ffffff;
@@ -783,7 +781,7 @@ body {
     }
 }
 
-/* AI Form */
+
 .ai-form {
     display: flex;
     gap: 0.5rem;
@@ -816,11 +814,8 @@ body {
     flex-shrink: 0;
 }
 
-/* =========================================================
-   RESPONSIVE DESIGN (Mobile First -> Tablet -> Desktop)
-   ========================================================= */
 
-/* Tablet (768px to 1099px) */
+
 @media (min-width: 768px) {
     body {
         padding-bottom: 0;
@@ -870,7 +865,7 @@ body {
         border-radius: 50%;
     }
 
-    /* Right rail is hidden on tablet to prevent horizontal scrolling */
+
     .right-rail {
         display: none;
     }
@@ -889,7 +884,7 @@ body {
     }
 }
 
-/* Desktop (>= 1100px) */
+
 @media (min-width: 1100px) {
     .app-shell {
         grid-template-columns: 240px minmax(0, 600px) 320px;

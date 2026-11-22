@@ -1,18 +1,15 @@
-/**
- * Twitter Clone - Core Application & AI Assistant
- * Responsive Feed, Profile View, Compose Box, and AI Chat Integration
- */
+
 
 const API_BASE = "https://jsonplaceholder.typicode.com";
 
-// App State
+
 const state = {
     posts: [],
     users: new Map(),
     commentsCache: new Map(),
-    likes: new Map(), // postId -> { count, liked }
-    retweets: new Map(), // postId -> { count, retweeted }
-    following: new Set([2, 3]), // default following user IDs
+    likes: new Map(), 
+    retweets: new Map(), 
+    following: new Set([2, 3]), 
     currentUser: {
         id: 1,
         name: "Vincent Kings",
@@ -29,7 +26,6 @@ const state = {
     aiHistory: []
 };
 
-// DOM Elements
 const elements = {
     pageTitle: document.getElementById("pageTitle"),
     loadingState: document.getElementById("loadingState"),
@@ -54,9 +50,6 @@ const elements = {
     navButtons: document.querySelectorAll(".nav-btn")
 };
 
-// =========================================================================
-// Initialization
-// =========================================================================
 
 document.addEventListener("DOMContentLoaded", () => {
     initApp();
@@ -85,9 +78,7 @@ function renderComposeAvatar() {
     }
 }
 
-// =========================================================================
-// Data Fetching & Fallbacks
-// =========================================================================
+
 
 async function loadInitialData() {
     showLoading(true);
@@ -106,17 +97,17 @@ async function loadInitialData() {
         const rawUsers = await usersRes.json();
         const rawPosts = await postsRes.json();
 
-        // Store current user in map
+        
         state.users.set(state.currentUser.id, state.currentUser);
 
-        // Populate fetched users
+    
         rawUsers.forEach(u => {
             if (u.id !== state.currentUser.id) {
                 state.users.set(u.id, u);
             }
         });
 
-        // Populate posts with initial random likes & retweets
+    
         state.posts = rawPosts.map(p => {
             const postId = p.id;
             state.likes.set(postId, {
@@ -221,9 +212,7 @@ function hideError() {
     }
 }
 
-// =========================================================================
-// Feed & Post Rendering
-// =========================================================================
+
 
 function renderFeed(postsToRender = state.posts) {
     if (!elements.feedList) return;
@@ -426,10 +415,6 @@ function handleAskAiAboutPost(postId) {
     handleAiSubmit();
 }
 
-// =========================================================================
-// Compose Tweet
-// =========================================================================
-
 function setupCompose() {
     if (!elements.tweetInput || !elements.charCounter || !elements.composeForm) return;
 
@@ -464,17 +449,17 @@ function setupCompose() {
             body: text
         };
 
-        // Prepend to posts list
+        
         state.posts.unshift(newPost);
         state.likes.set(newPost.id, { count: 0, liked: false });
         state.retweets.set(newPost.id, { count: 0, retweeted: false });
 
-        // Reset compose UI
+        
         elements.tweetInput.value = "";
         elements.charCounter.textContent = MAX_CHARS;
         elements.charCounter.classList.remove("warn", "limit");
 
-        // Refresh feed
+        
         if (state.activeView === "feed") {
             renderFeed();
         } else {
@@ -483,9 +468,6 @@ function setupCompose() {
     });
 }
 
-// =========================================================================
-// Navigation & Profile View
-// =========================================================================
 
 function setupNavigation() {
     elements.navButtons.forEach(btn => {
@@ -613,13 +595,13 @@ function renderProfileContent(user) {
     </div>
   `;
 
-    // Attach post click listeners on profile posts
+
     const profileList = elements.profileContainer.querySelector("#profilePostsList");
     if (profileList) {
         profileList.addEventListener("click", handlePostCardClick);
     }
 
-    // Follow button in profile
+
     const followBtn = elements.profileContainer.querySelector(".follow-btn");
     if (followBtn) {
         followBtn.addEventListener("click", () => {
@@ -633,9 +615,7 @@ function renderProfileContent(user) {
     }
 }
 
-// =========================================================================
-// Who to Follow Rail
-// =========================================================================
+
 
 function renderWhoToFollow() {
     if (!elements.whoToFollowList) return;
@@ -673,7 +653,6 @@ function renderWhoToFollow() {
         })
         .join("");
 
-    // Attach follow click handlers
     elements.whoToFollowList.querySelectorAll(".follow-btn").forEach(btn => {
         btn.addEventListener("click", e => {
             const targetId = parseInt(btn.dataset.followId, 10);
@@ -693,12 +672,9 @@ function toggleFollow(userId) {
     }
 }
 
-// =========================================================================
-// AI Mimicking Assistant & Floating Button
-// =========================================================================
 
 function setupAiAssistant() {
-    // Floating AI Button click
+
     if (elements.floatingAiBtn) {
         elements.floatingAiBtn.addEventListener("click", e => {
             e.stopPropagation();
@@ -706,7 +682,6 @@ function setupAiAssistant() {
         });
     }
 
-    // Close button inside AI Drawer
     if (elements.closeAiBtn) {
         elements.closeAiBtn.addEventListener("click", e => {
             e.stopPropagation();
@@ -714,7 +689,7 @@ function setupAiAssistant() {
         });
     }
 
-    // Quick prompt chips
+
     if (elements.aiQuickPrompts) {
         elements.aiQuickPrompts.addEventListener("click", e => {
             const chip = e.target.closest(".ai-prompt-chip");
@@ -967,9 +942,7 @@ window.copyDraftToCompose = function (draftText) {
     }
 };
 
-// =========================================================================
-// Global Events (Escape, Outside Click)
-// =========================================================================
+
 
 function setupGlobalEvents() {
     // Close AI drawer on Escape key
@@ -994,9 +967,7 @@ function setupGlobalEvents() {
     });
 }
 
-// =========================================================================
-// Utility Functions
-// =========================================================================
+
 
 function getAvatarColor(id) {
     const palette = [
