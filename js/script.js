@@ -945,14 +945,14 @@ window.copyDraftToCompose = function (draftText) {
 
 
 function setupGlobalEvents() {
-    // Close AI drawer on Escape key
+    
     document.addEventListener("keydown", e => {
         if (e.key === "Escape" && state.isAiOpen) {
             closeAiDrawer();
         }
     });
 
-    // Close AI drawer on click outside
+
     document.addEventListener("click", e => {
         if (!state.isAiOpen) return;
 
